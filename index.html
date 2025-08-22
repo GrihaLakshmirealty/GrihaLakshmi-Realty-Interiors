@@ -1,217 +1,605 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GrihaLakshmi Realty & Interiors</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- 
+    GrihaLakshmi Realty & Interiors — One‑page Website
+    ----------------------------------------------------------------------
+    • Built as a single HTML file (HTML + CSS + JS) so you can paste into CodePen
+      or deploy to GitHub Pages as index.html.
+    • Owner photo/description intentionally removed as requested.
+    • Replace the placeholder images (postimg.cc URLs) with your own later.
+    • Lots of comments are added to make the file self‑explanatory.
+
+    How to use:
+    1) Paste this into CodePen (HTML panel) or save as index.html and open in a browser.
+    2) Find every occurrence of "REPLACE_WITH_YOUR_POSTIMG" and swap with your image URLs.
+    3) Optional: Update counters, sample listings, and testimonials as needed.
+
+    Notes:
+    • Typography uses system fonts (no external CDN required).
+    • Pure CSS + small vanilla JS for smooth scroll, form validate, toast, and counters.
+    • Responsive from mobile (360px) to desktop (1440px+).
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrihaLakshmi Realty & Interiors — Real Estate & Interiors (ESTD 2015)</title>
+  <meta name="description" content="GrihaLakshmi Realty & Interiors — Bengaluru-based Real Estate & Interior Design. Residential & Commercial projects, Vastu, Custom Furniture, Project Mgmt. ESTD 2015."/>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-    body {
-      background: #f5f5f5;
-      color: #222;
-      line-height: 1.7;
-      scroll-behavior: smooth;
-    }
-    header {
-      height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
-      position: relative;
-    }
-    header img {
-      width: 120px;
-      margin-bottom: 20px;
-    }
-    header h1 {
-      font-size: 3rem;
-      animation: fadeInDown 2s ease forwards;
-    }
-    header p {
-      margin-top: 15px;
-      font-size: 1.2rem;
-      animation: fadeInUp 2s ease forwards;
+    /* ------------------------------------------------------------------
+       DESIGN TOKENS (CSS custom properties)
+       Change colors or radii here to re-skin the theme in seconds.
+    ------------------------------------------------------------------ */
+    :root{
+      --bg:#0b0b0b;            /* page background (near-black) */
+      --panel:#121212;         /* card/panel fill */
+      --panel-2:#171717;       /* alt card/panel fill */
+      --text:#f5f5f5;          /* primary text */
+      --muted:#bcbcbc;         /* secondary text */
+      --gold:#d4af37;          /* brand accent 1 */
+      --gold-2:#b9952c;        /* brand accent 2 */
+      --accent:#8a6d1a;        /* subtle accent for borders */
+      --ok:#35c66b;            /* success color */
+      --bad:#ff5252;           /* error color */
+      --ring:#2b2b2b;          /* focus ring/border */
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:18px;           /* default rounded corners */
+      --radius-lg:22px;        /* larger rounded corners */
+      --radius-sm:12px;        /* small rounded corners */
+      --maxw:1200px;           /* content max width */
     }
 
-    @keyframes fadeInDown { from { opacity:0; transform: translateY(-50px);} to {opacity:1; transform:translateY(0);} }
-    @keyframes fadeInUp { from { opacity:0; transform: translateY(50px);} to {opacity:1; transform:translateY(0);} }
+    /* GLOBAL RESET + BASE ------------------------------------------------ */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg); color:var(--text); overflow-x:hidden;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    img{max-width:100%; height:auto; display:block}
+    a{color:var(--gold); text-decoration:none}
+    a:focus{outline:2px solid var(--gold); outline-offset:4px}
+    p{line-height:1.65}
 
-    section {
-      max-width: 1200px;
-      margin: 100px auto;
-      padding: 20px;
-    }
-    section h2 {
-      text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-      position: relative;
-      display: inline-block;
-      animation: slideIn 2s ease;
-    }
-    @keyframes slideIn { from {opacity:0; transform:translateX(-100px);} to {opacity:1; transform:translateX(0);} }
+    /* UTILITIES ---------------------------------------------------------- */
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    .btn{padding:14px 22px; border-radius:var(--radius-sm); border:1px solid var(--ring);
+         background:linear-gradient(180deg,#1a1a1a,#111111); color:#fff; font-weight:600;
+         box-shadow:var(--shadow); cursor:pointer; transition:transform .12s ease, filter .2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold-2)); color:#111; border-color:#a78317}
+    .pill{display:inline-block; padding:6px 10px; border:1px solid var(--ring); border-radius:999px; font-size:12px; color:#eaeaea}
+    .badge{margin-left:6px; font-size:12px; color:#111; background:var(--gold); padding:2px 8px; border-radius:999px}
 
-    .content {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-top: 40px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
-    }
-    .card:hover {
-      transform: translateY(-10px);
-    }
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
-    .projects img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-      animation: zoomIn 1.5s ease;
-    }
-    @keyframes zoomIn { from {transform:scale(0.7); opacity:0;} to {transform:scale(1); opacity:1;} }
+    /* NAVBAR ------------------------------------------------------------- */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(6px); background:rgba(11,11,11,.6); border-bottom:1px solid #1f1f1f}
+    .nav-inner{max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; gap:18px; padding:12px 20px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand-logo{width:44px; height:44px; border-radius:10px; background:#1b1b1b; display:grid; place-items:center; border:1px solid #2a2a2a}
+    .brand-logo img{width:36px; height:36px; object-fit:contain}
+    .brand h1{font-size:20px; margin:0; letter-spacing:.5px}
+    .nav-links{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap}
+    .nav-links a{padding:10px 12px; border-radius:999px; border:1px solid #222; background:#151515; color:#efefef; font-size:14px}
+    .nav-links a:hover{background:#1b1b1b}
 
-    form {
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      max-width: 600px;
-      margin: 0 auto;
+    /* HERO --------------------------------------------------------------- */
+    .hero{position:relative; isolation:isolate}
+    .hero::before{
+      /* Soft radial glows to add depth behind the hero */
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 500px at 80% -10%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(900px 500px at 20% 110%, rgba(212,175,55,.12), transparent 60%);
+      z-index:-1;
     }
-    form input, form select, form textarea, form button {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 1rem;
+    .hero-wrap{max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:1.2fr .8fr; gap:36px; padding:56px 20px 36px}
+    .estd{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#141414; border:1px solid #262626; font-size:13px}
+    .hero h2{font-size:46px; margin:10px 0 12px; line-height:1.08}
+    .hero p{font-size:18px; color:var(--muted)}
+    .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px}
+    .stat-card{background:var(--panel); border:1px solid #222; border-radius:var(--radius); padding:18px}
+    .stat-card h3{font-size:32px; margin:0; color:var(--gold)}
+    .stat-card p{margin:6px 0 0; color:var(--muted)}
+    .hero-card{background:var(--panel-2); border:1px solid #232323; border-radius:var(--radius-lg); padding:18px; display:grid; gap:16px}
+
+    /* GENERIC SECTION STYLES -------------------------------------------- */
+    section{padding:56px 0}
+    h2.section-title{font-size:36px; margin:0 0 10px}
+    .section-sub{color:var(--muted); margin:0 0 22px}
+
+    /* SERVICES GRID ------------------------------------------------------ */
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:var(--panel); border:1px solid #222; border-radius:var(--radius); padding:20px; display:grid; gap:8px}
+    .card h3{margin:0; font-size:20px; color:#fff}
+    .card p{margin:0; color:var(--muted)}
+
+    /* LISTINGS (optional sample content) -------------------------------- */
+    .listings{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .listing{background:var(--panel-2); border:1px solid #232323; border-radius:var(--radius); overflow:hidden; display:grid}
+    .listing img{height:220px; width:100%; object-fit:cover}
+    .listing .lx{padding:16px}
+
+    /* WHY US + GALLERY --------------------------------------------------- */
+    .why{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center}
+    .why ul{margin:0; padding-left:18px; line-height:1.9}
+    .why strong{color:var(--gold)}
+    .gallery{display:grid; grid-template-columns:2fr 1fr 1fr; gap:14px}
+    .gallery img{border-radius:14px; border:1px solid #222; height:100%; object-fit:cover}
+
+    /* TESTIMONIALS ------------------------------------------------------- */
+    .reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .review{background:var(--panel); border:1px solid #242424; border-radius:var(--radius); padding:20px; position:relative}
+    .review::before{content:"\201C"; position:absolute; left:16px; top:8px; font-size:44px; color:var(--gold); opacity:.3}
+    .review p{color:var(--muted); font-size:15px; line-height:1.6}
+    .review strong{display:block; margin-top:10px; color:var(--gold)}
+
+    /* ENQUIRY FORM ------------------------------------------------------- */
+    .form{background:linear-gradient(180deg,#131313,#0f0f0f); border:1px solid #232323; border-radius:var(--radius); padding:20px; display:grid; gap:14px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    label{font-size:13px; color:#d6d6d6}
+    input,select,textarea{width:100%; padding:12px 12px; border-radius:10px; border:1px solid var(--ring); background:#1a1a1a; color:#fff}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--gold); outline-offset:2px}
+    textarea{min-height:110px}
+    small.hint{color:var(--muted)}
+
+    /* CONTACT TILES ------------------------------------------------------ */
+    .contact-tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .tile{background:var(--panel); border:1px solid #242424; border-radius:var(--radius); padding:16px}
+
+    /* FOOTER ------------------------------------------------------------- */
+    footer{background:#0f0f0f; border-top:1px solid #202020; padding:28px 0}
+    .foot{max-width:var(--maxw); margin:0 auto; padding:0 20px; display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center}
+    .foot p{margin:0}
+
+    /* TOAST -------------------------------------------------------------- */
+    .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:-80px; opacity:0; background:#121212; border:1px solid #2a2a2a; color:#e8ffe9; padding:14px 18px; border-radius:12px; box-shadow:var(--shadow); transition:all .5s ease; z-index:100}
+    .toast.show{bottom:24px; opacity:1; border-color:#1f6f3f}
+
+    /* BACK TO TOP BUTTON ------------------------------------------------- */
+    .totop{position:fixed; right:20px; bottom:20px; opacity:0; pointer-events:none; transition:opacity .2s ease}
+    .totop.visible{opacity:1; pointer-events:auto}
+
+    /* RESPONSIVE QUERIES ------------------------------------------------- */
+    @media (max-width:1024px){
+      .hero-wrap{grid-template-columns:1fr}
+      .stat-grid{grid-template-columns:repeat(3,1fr)}
+      .cards,.listings,.reviews{grid-template-columns:repeat(2,1fr)}
+      .why{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact-tiles{grid-template-columns:1fr 1fr}
+      .foot{grid-template-columns:1fr}
     }
-    form button {
-      background: #0077b6;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    form button:hover { background: #023e8a; }
-    #successMsg {
-      text-align: center;
-      font-weight: bold;
-      margin-top: 15px;
-      color: green;
-      display: none;
-    }
-    footer {
-      background: #222;
-      color: #fff;
-      text-align: center;
-      padding: 20px;
-      margin-top: 50px;
+    @media (max-width:640px){
+      .nav-links{display:none}
+      .hero h2{font-size:34px}
+      .stat-grid{grid-template-columns:1fr}
+      .cards,.listings,.reviews{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .contact-tiles{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
+  <!-- Toast for DONE notification (hidden by default) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">✅ Request submitted — <strong>Done!</strong> We will reach out shortly.</div>
 
-  <header>
-    <img src="https://i.postimg.cc/MTBPFpkm/Chat-GPT-Image-Aug-22-2025-08-58-49-PM.png" alt="Company Logo">
-    <h1>GrihaLakshmi Realty & Interiors</h1>
-    <p>Turning Dreams into Reality Since 2015</p>
-  </header>
+  <!-- =============================================================== -->
+  <!-- NAVBAR                                                          -->
+  <!-- =============================================================== -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Logo placeholder — replace src with your Postimg link -->
+          <img src="https://i.postimg.cc/MTBPFpkm/Chat-GPT-Image-Aug-22-2025-08-58-49-PM.png" alt="GrihaLakshmi logo" />
+        </div>
+        <h1>GrihaLakshmi Realty & Interiors <span class="badge">ESTD 2015</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#listings">Featured</a>
+        <a href="#why">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#query">Enquire</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-  <section id="real-estate">
-    <h2>Real Estate Services</h2>
-    <div class="content">
-      <div class="card"><h3>Residential Projects</h3><p>We assist you in buying, selling, or renting premium houses, apartments, and villas tailored to your lifestyle and budget.</p></div>
-      <div class="card"><h3>Commercial Projects</h3><p>Office spaces, shops, showrooms, and commercial complexes developed at prime locations for your business growth.</p></div>
-      <div class="card"><h3>Real Estate Development</h3><p>From land acquisition to planning and construction, we manage end-to-end development projects with transparency.</p></div>
-      <div class="card"><h3>Property Consulting</h3><p>Our experts guide you to find properties that meet your needs and financial plans, saving time and effort.</p></div>
-      <div class="card"><h3>Investment Advisory</h3><p>Get insights into profitable real estate opportunities to maximize your returns with minimum risk.</p></div>
+  <!-- =============================================================== -->
+  <!-- HERO                                                            -->
+  <!-- =============================================================== -->
+  <section class="hero" id="home">
+    <div class="hero-wrap wrap">
+      <div>
+        <span class="estd">Since 2015 • Bengaluru</span>
+        <h2>
+          Real Estate & Interior Design — 
+          <span style="color:var(--gold)">Everything Under One Roof</span>
+        </h2>
+        <p>
+          From buying & selling premium residential properties to crafting bespoke home and office interiors, 
+          we deliver end‑to‑end solutions with transparency, timelines, and tasteful design.
+        </p>
+        <div class="cta" style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn gold" href="#query">Request a Call Back</a>
+          <a class="btn" href="#services">Explore Services</a>
+        </div>
+        <!-- Live counters (animated by JS once in view) -->
+        <div class="stat-grid" aria-label="Company quick stats">
+          <div class="stat-card"><h3 data-count="850">0</h3><p>Projects Delivered</p></div>
+          <div class="stat-card"><h3 data-count="1200">0</h3><p>Cr+ Property Value</p></div>
+          <div class="stat-card"><h3 data-count="4.9">0</h3><p>Avg. Client Rating</p></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <!-- Hero image placeholder — replace with a wide (16:9) interior/realty photo -->
+        <img src="https://i.postimg.cc/02jtTnqN/download-52.jpg" alt="Showcase interiors and real estate projects" style="border-radius:16px; border:1px solid #242424; aspect-ratio:16/16; object-fit:cover"/>
+      </div>
     </div>
   </section>
 
-  <section id="interiors">
-    <h2>Interior Design & Decoration</h2>
-    <div class="content">
-      <div class="card"><h3>Home Interiors</h3><p>We design beautiful living rooms, bedrooms, kitchens, and modular furniture with elegance and functionality.</p></div>
-      <div class="card"><h3>Office Interiors</h3><p>Modern and luxury office spaces created for productivity, professionalism, and aesthetic appeal.</p></div>
-      <div class="card"><h3>Theme-Based Interiors</h3><p>Choose from traditional, contemporary, luxury, eco-friendly, or minimalist designs for your dream space.</p></div>
-      <div class="card"><h3>Turnkey Projects</h3><p>We handle everything from design, materials, furniture to final execution — hassle-free interiors for you.</p></div>
-      <div class="card"><h3>Renovation Services</h3><p>Transform your old spaces into fresh, modern homes or offices with our creative renovation solutions.</p></div>
+  <!-- =============================================================== -->
+  <!-- SERVICES                                                        -->
+  <!-- =============================================================== -->
+  <section id="services">
+    <div class="wrap">
+      <h2 class="section-title">Our Core Services</h2>
+      <p class="section-sub">Full‑stack Real Estate & Interior Design — verified properties, thoughtful design, and reliable execution.</p>
+
+      <!-- Real Estate services -->
+      <div class="cards" aria-label="Real estate services">
+        <article class="card">
+          <h3>Residential Projects</h3>
+          <p>Buying, selling, or renting houses, apartments, and villas with clean documentation.</p>
+        </article>
+        <article class="card">
+          <h3>Commercial Projects</h3>
+          <p>Office spaces, shops, showrooms, and commercial buildings in prime micro‑markets.</p>
+        </article>
+        <article class="card">
+          <h3>Real Estate Development</h3>
+          <p>Planning, developing, and constructing quality housing projects.</p>
+        </article>
+        <article class="card">
+          <h3>Property Consulting</h3>
+          <p>Curated shortlists as per your budget, location, and layout preferences.</p>
+        </article>
+        <article class="card">
+          <h3>Investment Advisory</h3>
+          <p>Market‑aligned guidance for capital appreciation and rental yield strategies.</p>
+        </article>
+      </div>
+
+      <!-- Interiors services -->
+      <div class="cards" style="margin-top:18px" aria-label="Interior design services">
+        <article class="card">
+          <h3>Home Interiors</h3>
+          <p>Living rooms, bedrooms, modular kitchens, wardrobes, and bespoke furniture.</p>
+        </article>
+        <article class="card">
+          <h3>Office Interiors</h3>
+          <p>Corporate, modern, or luxury workspaces with ergonomic planning.</p>
+        </article>
+        <article class="card">
+          <h3>Theme‑Based Design</h3>
+          <p>Traditional, contemporary, luxury, eco‑friendly, or minimalist styles.</p>
+        </article>
+        <article class="card">
+          <h3>Turnkey Projects</h3>
+          <p>Concept to execution — design + materials + furniture + finishing.</p>
+        </article>
+        <article class="card">
+          <h3>Renovation Services</h3>
+          <p>Remodel old houses, apartments, or offices with a fresh look.</p>
+        </article>
+      </div>
+
+      <!-- Value‑Added services -->
+      <div class="cards" style="margin-top:18px" aria-label="Value added services">
+        <article class="card">
+          <h3>Vastu Consultation</h3>
+          <p>Plan homes/offices as per Indian Vastu principles for harmony.</p>
+        </article>
+        <article class="card">
+          <h3>Custom Furniture</h3>
+          <p>Tailor‑made furniture to match interiors and optimize space.</p>
+        </article>
+        <article class="card">
+          <h3>Project Management</h3>
+          <p>Professional timelines, budgets, and quality control end‑to‑end.</p>
+        </article>
+        <article class="card">
+          <h3>Luxury Styling</h3>
+          <p>Premium finishes, lighting design, décor, and curated materials.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="value-added">
-    <h2>Value-Added Services</h2>
-    <div class="content">
-      <div class="card"><h3>Vastu Consultation</h3><p>Our experts align spaces with Indian Vastu principles to bring prosperity, health, and harmony.</p></div>
-      <div class="card"><h3>Custom Furniture</h3><p>Tailor-made furniture designed to match your interiors, style, and space requirements perfectly.</p></div>
-      <div class="card"><h3>Project Management</h3><p>End-to-end management of projects with focus on deadlines, quality, and budget efficiency.</p></div>
-      <div class="card"><h3>Luxury Styling</h3><p>High-end finishes, décor, lighting design, and premium materials to add grandeur to your property.</p></div>
+  <!-- =============================================================== -->
+  <!-- FEATURED LISTINGS (optional demo cards you can replace)          -->
+  <!-- =============================================================== -->
+  <section id="listings">
+    <div class="wrap">
+      <h2 class="section-title">Featured Listings</h2>
+      <p class="section-sub">A peek into active and recently delivered projects.</p>
+
+      <div class="listings">
+        <article class="listing">
+          <img src="https://i.postimg.cc/Pxms0k0Y/Flats-for-Sale-near-Financial-District.jpg" alt="2 BHK near MG Road"/>
+          <div class="lx">
+            <div class="pill">2 BHK • MG Road</div>
+            <h3 style="margin:10px 0 6px">Regal Residency</h3>
+            <p style="color:var(--muted); margin:0 0 10px">950 sq.ft., balcony, excellent connectivity. Move‑in ready.</p>
+            <a class="btn" href="#query">Request details</a>
+          </div>
+        </article>
+
+        <article class="listing">
+          <img src="https://i.postimg.cc/jd237bvc/download-53.jpg" alt="3 BHK Indiranagar"/>
+          <div class="lx">
+            <div class="pill">3 BHK • Indiranagar</div>
+            <h3 style="margin:10px 0 6px">Vista Grand</h3>
+            <p style="color:var(--muted); margin:0 0 10px">1,420 sq.ft. with amenities, 2 car parks, prime location.</p>
+            <a class="btn" href="#query">Request details</a>
+          </div>
+        </article>
+
+        <article class="listing">
+          <img src="https://i.postimg.cc/1zGMGYDv/download-51.jpg" alt="Office space in CBD"/>
+          <div class="lx">
+            <div class="pill">Office • CBD</div>
+            <h3 style="margin:10px 0 6px">Meridian Tower</h3>
+            <p style="color:var(--muted); margin:0 0 10px">1,100 sq.ft. warm shell in A‑grade tower. Ideal for SMEs.</p>
+            <a class="btn" href="#query">Request details</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Our Projects</h2>
-    <div class="projects">
-      <img src="https://i.postimg.cc/wBrxk0Hs/Efficiency-Meets-Elegance-Smart-Small-Living.jpg" alt="Project 1">
-      <img src="https://i.postimg.cc/zfy83KWD/NB-V8-Residence-Stance-Spaces-Bangalore.jpg" alt="Project 2">
-      <img src="https://i.postimg.cc/02jtTnqN/download-52.jpg" alt="Project 3">
-      <img src="https://i.postimg.cc/1zGMGYDv/download-51.jpg" alt="Project 4">
+  <!-- =============================================================== -->
+  <!-- WHY US + IMAGE GALLERY                                           -->
+  <!-- =============================================================== -->
+  <section id="why">
+    <div class="wrap">
+      <div class="why">
+        <div>
+          <h2 class="section-title">Why Choose GrihaLakshmi?</h2>
+          <p class="section-sub">A boutique firm with transparent processes, powerful networks, and relentless execution.</p>
+          <ul>
+            <li><strong>Local Expertise:</strong> Accurate pricing, on‑ground verification, and faster closings.</li>
+            <li><strong>Verified Inventory:</strong> Documentation vetted for safe and stress‑free transactions.</li>
+            <li><strong>Design + Realty:</strong> Single team handles property and interiors end‑to‑end.</li>
+            <li><strong>Negotiation Power:</strong> We protect your interests and unlock savings.</li>
+            <li><strong>Post‑Sale Support:</strong> Registrations, utility transfers, and handover assistance.</li>
+          </ul>
+          <div style="margin-top:16px"><a class="btn gold" href="#query">Talk to an Expert</a></div>
+        </div>
+        <div class="gallery" aria-label="Project gallery">
+          <!-- Replace the following three with your own Postimg links -->
+          <img src="https://i.postimg.cc/jdfksrXF/Modern-Office-Interior-Design-Company-in-Dubai-Fit-Out.jpg" alt="Interior project 1"/>
+          <img src="https://i.postimg.cc/50jnDcyp/dinner-decor-home-design-houseplants.jpg" alt="Interior project 2"/>
+          <img src="https://i.postimg.cc/Zq5cyk8Z/Royal-Elegance-A-Stunning-Living-Room-Showcasing-Deep-Blue-Velvet-Sofas.jpg" alt="Interior project 3"/>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="inquiry">
-    <h2>Customer Inquiry</h2>
-    <form id="inquiryForm">
-      <input type="text" placeholder="Full Name" required>
-      <input type="email" placeholder="Email Address" required>
-      <input type="tel" placeholder="Phone Number" required>
-      <select required>
-        <option value="">Select Requirement</option>
-        <option>1 BHK</option>
-        <option>2 BHK</option>
-        <option>3 BHK</option>
-        <option>Commercial Space</option>
-        <option>Interior Design</option>
-      </select>
-      <textarea rows="4" placeholder="Your Message"></textarea>
-      <button type="submit">Submit</button>
-      <p id="successMsg">Form sent successfully! We will contact you soon.</p>
-    </form>
+  <!-- =============================================================== -->
+  <!-- TESTIMONIALS                                                     -->
+  <!-- =============================================================== -->
+  <section id="reviews">
+    <div class="wrap">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub">Real stories from delighted homeowners and business owners.</p>
+
+      <div class="reviews">
+        <article class="review" aria-label="testimonial">
+          <p>“The team found us a 3BHK within budget on MG Road and handled the entire process—from site visits to registration—without any stress. Brilliant service!”</p>
+          <strong>— Ramesh & Priya, Bengaluru</strong>
+        </article>
+        <article class="review" aria-label="testimonial">
+          <p>“Our office makeover was seamless. Modern design, ergonomic layout, and delivered on time. GrihaLakshmi knows how to balance aesthetics and function.”</p>
+          <strong>— Anil Kumar</strong>
+        </article>
+        <article class="review" aria-label="testimonial">
+          <p>“We loved the Vastu‑friendly layout and custom furniture. Every detail was thoughtfully executed. Our villa finally feels like home.”</p>
+          <strong>— Meena & Family</strong>
+        </article>
+      </div>
+    </div>
   </section>
 
+  <!-- =============================================================== -->
+  <!-- ENQUIRY FORM                                                     -->
+  <!-- =============================================================== -->
+  <section id="query">
+    <div class="wrap">
+      <h2 class="section-title">Get a Callback</h2>
+      <p class="section-sub">Tell us what you’re looking for. Our advisor will contact you within one business day.</p>
+      <form class="form" id="enquiryForm" novalidate>
+        <div class="grid">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required aria-required="true"/>
+          </div>
+          <div>
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91" required aria-required="true" pattern="^[0-9+\-()\s]{7,}$"/>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com"/>
+          </div>
+          <div>
+            <label for="bhk">Requirement</label>
+            <select id="bhk" name="bhk" aria-label="Property type">
+              <option>1 BHK</option>
+              <option>2 BHK</option>
+              <option>3 BHK</option>
+              <option>4+ BHK</option>
+              <option>Commercial</option>
+              <option>Interiors Only</option>
+            </select>
+          </div>
+          <div>
+            <label for="budget">Budget (₹)</label>
+            <input id="budget" name="budget" type="number" placeholder="e.g., 15000000" min="0"/>
+          </div>
+          <div>
+            <label for="location">Preferred Location</label>
+            <input id="location" name="location" type="text" placeholder="MG Road, Indiranagar, Whitefield…"/>
+          </div>
+          <div>
+            <label for="purpose">Purpose</label>
+            <select id="purpose" name="purpose">
+              <option>Self Use</option>
+              <option>Investment</option>
+              <option>Rental Yield</option>
+            </select>
+          </div>
+          <div>
+            <label for="movein">Target Move‑in</label>
+            <input id="movein" name="movein" type="date"/>
+          </div>
+          <div>
+            <label for="family">Family Size</label>
+            <input id="family" name="family" type="number" placeholder="e.g., 4" min="1"/>
+          </div>
+        </div>
+        <div>
+          <label for="message">Message / Specific needs</label>
+          <textarea id="message" name="message" placeholder="Vastu, floor, furnished/unfurnished, parking, amenities, etc."></textarea>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <button class="btn gold" type="submit">Request</button>
+          <button class="btn" type="reset">Clear</button>
+        </div>
+        <small class="hint" id="formHint"></small>
+      </form>
+    </div>
+  </section>
+
+  <!-- =============================================================== -->
+  <!-- CONTACT                                                          -->
+  <!-- =============================================================== -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Visit us or reach out today.</p>
+      <div class="contact-tiles">
+        <div class="tile">
+          <h3 style="margin-top:0">Address</h3>
+          <p>2nd Floor, Prestige Meridian Building – 1, No. 29, MG Road, Bengaluru – 560001, Karnataka, India</p>
+        </div>
+        <div class="tile">
+          <h3 style="margin-top:0">Call</h3>
+          <p><a href="tel:+917991750985">+91 79917 50985</a></p>
+        </div>
+        <div class="tile">
+          <h3 style="margin-top:0">Email</h3>
+          <p><a href="mailto:grihalakshmi.interiors987@gmail.com">grihalakshmi.interiors987@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== -->
+  <!-- FOOTER                                                          -->
+  <!-- =============================================================== -->
   <footer>
-    <p>&copy; 2015 - 2025 GrihaLakshmi Realty & Interiors | Prestige Meridian Building – 1, No. 29, MG Road, Bengaluru – 560001</p>
-    <p>📞 +91 79917 50985 | 📧 grihalakshmi.interiors987@gmail.com</p>
+    <div class="foot">
+      <p>© 2015–2025 GrihaLakshmi Realty & Interiors • Bengaluru, India</p>
+      <p style="text-align:right">Your Trusted Partner in Real Estate & Interiors</p>
+    </div>
   </footer>
 
+  <!-- Back‑to‑top floating button (appears after scrolling) -->
+  <button id="toTop" class="btn totop" aria-label="Back to top">↑ Top</button>
+
+  <!-- =============================================================== -->
+  <!-- SCRIPTS: smooth scroll, counters, form validate + toast, toTop   -->
+  <!-- =============================================================== -->
   <script>
-    document.getElementById("inquiryForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      document.getElementById("successMsg").style.display = "block";
+    // Smooth scroll for anchor links (works without jQuery)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
     });
+
+    // IntersectionObserver to animate counters when stats enter viewport
+    const counters = document.querySelectorAll('[data-count]');
+    const fmt = (n) => {
+      // Format numbers: 1200 => 1,200 ; keep 1 decimal when < 10 and has decimal
+      return Number(n).toLocaleString('en-IN', {maximumFractionDigits:1});
+    };
+    const animateCount = (el, end) => {
+      const isRating = String(end).includes('.') && Number(end) <= 5; // crude check for 4.9 style
+      const duration = 1200; // ms
+      const start = performance.now();
+      const from = 0;
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / duration);
+        const val = from + (end - from) * p;
+        el.textContent = isRating ? val.toFixed(1) : fmt(Math.floor(val));
+        if(p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target; const end = Number(el.dataset.count);
+          animateCount(el, end); obs.unobserve(el);
+        }
+      });
+    }, {threshold:.6});
+    counters.forEach(c=> io.observe(c));
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    const showToast = (msg) => {
+      toast.innerHTML = msg; // allow bold/emoji in message
+      toast.classList.add('show');
+      setTimeout(()=> toast.classList.remove('show'), 3000);
+    };
+
+    // Basic client-side validation for the enquiry form
+    const form = document.getElementById('enquiryForm');
+    const hint = document.getElementById('formHint');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+
+      const fd = new FormData(form);
+      const name = (fd.get('name')||'').toString().trim();
+      const phone = (fd.get('phone')||'').toString().trim();
+      const email = (fd.get('email')||'').toString().trim();
+
+      // Very light checks; refine as needed
+      if(!name){ hint.textContent = 'Please enter your name.'; hint.style.color = 'var(--bad)'; return; }
+      if(!/^[0-9+\-()\s]{7,}$/.test(phone)){ hint.textContent = 'Please enter a valid phone number.'; hint.style.color = 'var(--bad)'; return; }
+      if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ hint.textContent = 'Please enter a valid email (or leave blank).'; hint.style.color = 'var(--bad)'; return; }
+
+      // If all good, we could POST to your backend here. For demo, just clear+toast.
+      form.reset();
+      hint.textContent = '';
+      showToast('✅ Request submitted — <strong>Done!</strong> We will reach out shortly.');
+    });
+
+    // Back‑to‑top button logic
+    const toTop = document.getElementById('toTop');
+    const toggleTop = () => {
+      if(window.scrollY > 600) toTop.classList.add('visible');
+      else toTop.classList.remove('visible');
+    };
+    window.addEventListener('scroll', toggleTop);
+    toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
   </script>
 </body>
 </html>
